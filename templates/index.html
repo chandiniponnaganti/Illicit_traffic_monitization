@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Illicit Traffic Monetization Detection Simulator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;600;700&family=Roboto:wght@300;400;500;700&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Animated Background -->
+        <div class="bg-pattern">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+
+        <div class="app-container">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-content">
+                    <div class="brand-section">
+                        <div class="logo-container">
+                            <div class="logo">
+                                <div class="logo-inner">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="logo-ring"></div>
+                            </div>
+                        </div>
+                        <div class="brand-text">
+                            <h1>Illicit Traffic Detection System</h1>
+                            <p class="subtitle">Hybrid Security Automation for Monetization-Based Cyber Threats</p>
+                        </div>
+                    </div>
+                    <div class="header-controls">
+                        <div class="status-indicator" id="system-status">
+                            <div class="status-pulse"></div>
+                            <span class="status-text">System Ready</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Control Panel -->
+                <section class="control-panel">
+                    <div class="control-header">
+                        <div class="control-title">
+                            <h2>Detection Control Center</h2>
+                            <div class="live-indicator">
+                                <span class="live-dot"></span>
+                                <span>Live Monitoring</span>
+                            </div>
+                        </div>
+                        <div class="control-actions">
+                            <button class="btn btn-primary btn-glow" id="start-btn" onclick="startDetection()">
+                                <span class="btn-content">
+                                    <i class="fas fa-play"></i>
+                                    <span>Start Detection</span>
+                                </span>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="btn btn-danger btn-glow" id="stop-btn" onclick="stopDetection()" style="display: none;">
+                                <span class="btn-content">
+                                    <i class="fas fa-stop"></i>
+                                    <span>Stop Detection</span>
+                                </span>
+                                <div class="btn-ripple"></div>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Metrics Dashboard -->
+                <section class="metrics-dashboard">
+                    <div class="metrics-header">
+                        <h3>Real-Time Analytics</h3>
+                    </div>
+                    
+                    <div class="metrics-grid">
+                        <!-- Total Analyzed -->
+                        <div class="metric-card glass-card">
+                            <div class="metric-visual">
+                                <div class="metric-icon-container">
+                                    <i class="fas fa-globe"></i>
+                                    <div class="icon-bg"></div>
+                                </div>
+                                <div class="metric-sparkline" id="total-sparkline"></div>
+                            </div>
+                            <div class="metric-info">
+                                <div class="metric-value" id="total-count">0</div>
+                                <div class="metric-label">Total Analyzed</div>
+                            </div>
+                        </div>
+
+                        <!-- Illicit Detected -->
+                        <div class="metric-card glass-card danger-card">
+                            <div class="metric-visual">
+                                <div class="metric-icon-container">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <div class="icon-bg danger-bg"></div>
+                                </div>
+                                <div class="metric-sparkline danger-sparkline" id="illicit-sparkline"></div>
+                            </div>
+                            <div class="metric-info">
+                                <div class="metric-value" id="illicit-count">0</div>
+                                <div class="metric-label">Illicit Detected</div>
+                            </div>
+                        </div>
+
+                        <!-- Licit Detected -->
+                        <div class="metric-card glass-card success-card">
+                            <div class="metric-visual">
+                                <div class="metric-icon-container">
+                                    <i class="fas fa-check-circle"></i>
+                                    <div class="icon-bg success-bg"></div>
+                                </div>
+                                <div class="metric-sparkline success-sparkline" id="licit-sparkline"></div>
+                            </div>
+                            <div class="metric-info">
+                                <div class="metric-value" id="licit-count">0</div>
+                                <div class="metric-label">Licit Detected</div>
+                            </div>
+                        </div>
+
+                        <!-- Detection Rate -->
+                        <div class="metric-card glass-card premium-card">
+                            <div class="metric-visual">
+                                <div class="circular-progress" id="detection-progress">
+                                    <svg class="progress-svg">
+                                        <circle class="progress-bg" cx="30" cy="30" r="25"></circle>
+                                        <circle class="progress-fill" cx="30" cy="30" r="25"></circle>
+                                    </svg>
+                                    <div class="progress-text">
+                                        <span id="detection-rate">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="metric-info">
+                                <div class="metric-label">Detection Rate</div>
+                                <div class="metric-sublabel">Accuracy Score</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Visualization Section -->
+                <section class="visualization-section">
+                    <div class="viz-header">
+                        <h3>Threat Intelligence Visualization</h3>
+                        <div class="viz-controls">
+                            <button class="viz-btn active" data-view="combined">
+                                <i class="fas fa-layer-group"></i>
+                                Combined
+                            </button>
+                            <button class="viz-btn" data-view="trend">
+                                <i class="fas fa-chart-line"></i>
+                                Trend
+                            </button>
+                            <button class="viz-btn" data-view="distribution">
+                                <i class="fas fa-chart-pie"></i>
+                                Distribution
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="chart-container glass-card">
+                            <div class="chart-header">
+                                <h4>Detection Trend Analysis</h4>
+                                <div class="chart-actions">
+                                    <button class="chart-action-btn active" data-chart="trend" data-type="line">
+                                        <i class="fas fa-chart-line"></i>
+                                    </button>
+                                    <button class="chart-action-btn" data-chart="trend" data-type="bar">
+                                        <i class="fas fa-chart-bar"></i>
+                                    </button>
+                                    <button class="chart-action-btn" data-chart="trend" data-type="area">
+                                        <i class="fas fa-chart-area"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="trendChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-container glass-card">
+                            <div class="chart-header">
+                                <h4>Threat Probability Distribution</h4>
+                                <div class="chart-actions">
+                                    <button class="chart-action-btn active" data-chart="probability" data-type="doughnut">
+                                        <i class="fas fa-chart-pie"></i>
+                                    </button>
+                                    <button class="chart-action-btn" data-chart="probability" data-type="radar">
+                                        <i class="fas fa-chart-area"></i>
+                                    </button>
+                                    <button class="chart-action-btn" data-chart="probability" data-type="polarArea">
+                                        <i class="fas fa-compass"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="probabilityChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Predictions Section -->
+                <section class="predictions-section">
+                    <div class="predictions-header">
+                        <div class="predictions-title">
+                            <h3>Detection History</h3>
+                            <div class="prediction-stats">
+                                <span class="stat-item">
+                                    <span class="stat-label">Today:</span>
+                                    <span class="stat-value">0</span>
+                                </span>
+                                <span class="stat-item">
+                                    <span class="stat-label">This Week:</span>
+                                    <span class="stat-value">0</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="predictions-controls">
+                            <div class="filter-chips">
+                                <button class="chip active" data-filter="all">
+                                    <span>All</span>
+                                    <span class="chip-count">0</span>
+                                </button>
+                                <button class="chip" data-filter="illicit">
+                                    <span>Illicit</span>
+                                    <span class="chip-count">0</span>
+                                </button>
+                                <button class="chip" data-filter="licit">
+                                    <span>Licit</span>
+                                    <span class="chip-count">0</span>
+                                </button>
+                            </div>
+                            <button class="btn btn-secondary" onclick="clearHistory()">
+                                <i class="fas fa-trash-alt"></i>
+                                Clear History
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="predictions-container">
+                        <div class="predictions-list" id="predictions-list">
+                            <div class="empty-state">
+                                <div class="empty-icon">
+                                    <i class="fas fa-shield-virus"></i>
+                                </div>
+                                <h4>No Threats Detected</h4>
+                                <p>Start the detection system to begin monitoring traffic for potential threats.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
